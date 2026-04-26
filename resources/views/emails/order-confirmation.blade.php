@@ -2,7 +2,16 @@
     <h1 style="margin-bottom: 12px;">Order Confirmation</h1>
     <p>Thank you for your order. We have received your embroidery request and will review it shortly.</p>
     <p><strong>Reference:</strong> {{ $order->reference }}</p>
-    <p><strong>Service:</strong> {{ config("embroidery.services.{$order->service}.name", $order->service) }}</p>
-    <p><strong>Status:</strong> {{ ucfirst($order->status) }}</p>
+    @if($order->design_name)
+        <p><strong>Design name:</strong> {{ $order->design_name }}</p>
+    @endif
+    <p><strong>Service:</strong> {{ $order->serviceTypeLabel() }}</p>
+    @if($order->delivery_time || $order->turnaround)
+        <p><strong>Delivery:</strong> {{ $order->deliveryLabel() }}</p>
+    @endif
+    <p><strong>Status:</strong> {{ $order->statusLabel() }}</p>
+    @if($order->relationLoaded('files'))
+        <p><strong>Files uploaded:</strong> {{ $order->files->count() }}</p>
+    @endif
     <p>You will receive another email when the order status is updated.</p>
 </div>

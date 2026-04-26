@@ -6,6 +6,7 @@ use App\Mail\ContactSubmissionReceivedMail;
 use App\Mail\OrderConfirmationMail;
 use App\Models\ContactSubmission;
 use App\Models\Order;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
@@ -52,26 +53,43 @@ class EmbroiderySiteTest extends TestCase
         Storage::fake();
         Mail::fake();
 
-        $response = $this->post(route('order.store'), [
-            'customer_name' => 'John Client',
-            'email' => 'john@example.com',
-            'phone' => '123456789',
-            'service' => 'logo-digitizing',
-            'turnaround' => 'standard',
-            'instructions' => 'Please optimize this for left chest embroidery.',
-            'design_file' => UploadedFile::fake()->create('design.dst', 200, 'application/octet-stream'),
-        ]);
+        $user = User::factory()->create();
 
-        $response->assertRedirect(route('dashboard'));
+        $response = $this->actingAs($user)
+            ->from(route('order.create'))
+            ->post(route('order.store'), [
+                'customer_name' => 'John Client',
+                'email' => 'john@example.com',
+                'phone' => '123456789',
+                'design_name' => 'Left chest crest',
+                'width' => '4 in',
+                'height' => '3 in',
+                'fabric_type' => 'shirt',
+                'service_type' => 'digitizing',
+                'delivery_time' => 'normal_24h',
+                'instructions' => 'Please optimize this for left chest embroidery.',
+                'design_files' => [
+                    UploadedFile::fake()->image('design.jpg', 120, 120),
+                ],
+            ]);
+
         $response->assertSessionHasNoErrors();
+
+        $order = Order::query()->latest()->first();
+        $this->assertNotNull($order);
+
+        $response->assertRedirect(route('orders.show', $order));
 
         $this->assertDatabaseCount('orders', 1);
         $this->assertDatabaseHas('orders', [
             'customer_name' => 'John Client',
             'email' => 'john@example.com',
-            'service' => 'logo-digitizing',
+            'service_type' => 'digitizing',
             'status' => 'pending',
+            'user_id' => $user->id,
         ]);
+
+        $this->assertDatabaseCount('order_files', 1);
 
         Mail::assertSent(OrderConfirmationMail::class);
     }

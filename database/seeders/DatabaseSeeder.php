@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\PortfolioItem;
+use App\Models\Service;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -26,6 +27,18 @@ class DatabaseSeeder extends Seeder
             'name' => 'Client User',
             'email' => 'client@example.com',
         ]);
+
+        foreach (config('embroidery.services') as $slug => $meta) {
+            Service::query()->firstOrCreate(
+                ['slug' => $slug],
+                [
+                    'name' => $meta['name'],
+                    'description' => $meta['summary'] ?? null,
+                    'base_price' => $meta['price'] ?? 0,
+                    'active' => true,
+                ]
+            );
+        }
 
         PortfolioItem::query()->insert([
             [

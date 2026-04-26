@@ -133,4 +133,55 @@ return [
             'answer' => 'Yes. We can review low-resolution files and either digitize them directly or recommend vector conversion first when needed.',
         ],
     ],
+
+    'order_service_types' => [
+        'digitizing' => ['label' => 'Digitizing'],
+        'vector' => ['label' => 'Vector'],
+        'both' => ['label' => 'Digitizing + Vector'],
+    ],
+
+    'fabric_types' => [
+        'cap' => ['label' => 'Cap'],
+        'shirt' => ['label' => 'Shirt'],
+        'jacket' => ['label' => 'Jacket'],
+        'patch' => ['label' => 'Patch'],
+        'other' => ['label' => 'Other'],
+    ],
+
+    'delivery_options' => [
+        'normal_24h' => ['label' => 'Normal (24 hours)'],
+        'rush_12h' => ['label' => 'Rush (12 hours)'],
+        'super_rush_6h' => ['label' => 'Super Rush (6 hours)'],
+    ],
+
+    'tracking_steps' => [
+        'order_placed' => ['label' => 'Order placed'],
+        'digitizing' => ['label' => 'Digitizing'],
+        'quality_check' => ['label' => 'Quality check'],
+        'completed' => ['label' => 'Completed'],
+        'delivered' => ['label' => 'Delivered'],
+    ],
+
+    'quote_pricing' => [
+        'base_fee' => 25,
+        'per_thousand_stitches' => 1.25,
+        'simple_multiplier' => 1,
+        'medium_multiplier' => 1.15,
+        'complex_multiplier' => 1.35,
+        'minimum' => 15,
+        'size_bumps' => [
+            'small' => 0,
+            'medium' => 5,
+            'large' => 12,
+            'oversized' => 20,
+        ],
+    ],
+
+    'payments' => [
+        'stripe_key' => env('STRIPE_KEY'),
+        'stripe_secret' => env('STRIPE_SECRET'),
+        'paypal_client_id' => env('PAYPAL_CLIENT_ID'),
+        'paypal_secret' => env('PAYPAL_SECRET'),
+        'paypal_mode' => env('PAYPAL_MODE', 'sandbox'),
+    ],
 ];

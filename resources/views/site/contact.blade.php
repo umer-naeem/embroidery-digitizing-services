@@ -5,12 +5,6 @@
                 <p class="text-sm font-semibold uppercase tracking-[0.3em] text-amber-600">Contact Us</p>
                 <h1 class="mt-4 text-5xl font-black tracking-tight text-slate-900">Get a quote or send us your project details</h1>
                 <p class="mt-6 max-w-3xl text-lg leading-8 text-slate-600">Use the contact form for project questions, quote requests, and file review. Uploads are validated with size and file type restrictions for security.</p>
-
-                <div class="mt-10 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/70">
-                    <h2 class="text-2xl font-semibold text-slate-900">Live Chat</h2>
-                    <p class="mt-3 text-sm leading-7 text-slate-500">Live chat placeholder. Connect your preferred chat provider here later, such as Tawk.to, Crisp, or LiveChat.</p>
-                    <div class="mt-6 rounded-3xl border border-dashed border-amber-300 bg-amber-50 p-6 text-sm text-amber-800">Chat widget placeholder area</div>
-                </div>
             </div>
 
             <form method="POST" action="{{ route('contact.store') }}" enctype="multipart/form-data" class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/70">

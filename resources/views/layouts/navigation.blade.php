@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="border-b border-slate-200 bg-white/95 backdrop-blur">
+<nav x-data="{ open: false }" class="relative z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
         <div class="flex h-20 justify-between">
             <div class="flex">
@@ -21,7 +21,13 @@
                     </x-nav-link>
                     @if (auth()->user()->is_admin)
                         <x-nav-link :href="route('admin.orders.index')" :active="request()->routeIs('admin.orders.*')">
-                            Manage Orders
+                            Admin Orders
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.quotes.index')" :active="request()->routeIs('admin.quotes.*')">
+                            Quotes
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                            Users
                         </x-nav-link>
                     @endif
                     <x-nav-link :href="route('home')" :active="false">
@@ -81,6 +87,14 @@
             <x-responsive-nav-link :href="route('order.create')" :active="request()->routeIs('order.create')">
                 New Order
             </x-responsive-nav-link>
+            @if (auth()->user()->is_admin)
+                <x-responsive-nav-link :href="route('admin.orders.index')" :active="request()->routeIs('admin.orders.*')">
+                    Admin Orders
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.quotes.index')" :active="request()->routeIs('admin.quotes.*')">
+                    Quotes
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <div class="border-t border-slate-200 pt-4 pb-1">
